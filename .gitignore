@@ -1,0 +1,21 @@
+# Entorno virtual
+venv/
+.venv/
+
+# Archivos temporales de Python
+__pycache__/
+*.pyc
+
+# Variables privadas
+.env
+
+# Base de datos local
+db.sqlite3
+
+# Sistema operativo / editores
+.DS_Store
+.vscode/
+.idea/
+
+# Script auxiliar local
+subir_a_github.sh
