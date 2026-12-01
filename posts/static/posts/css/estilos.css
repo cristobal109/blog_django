@@ -1,0 +1,138 @@
+/* ===== Estilos generales ===== */
+:root {
+    --color-fondo: #f6f4ef;
+    --color-texto: #1f2933;
+    --color-suave: #5f6b7a;
+    --color-principal: #1d4e89;
+    --color-acento: #e07a2f;
+    --color-blanco: #ffffff;
+}
+
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    font-family: "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    font-size: 17px;
+    line-height: 1.6;
+    color: var(--color-texto);
+    background-color: var(--color-fondo);
+}
+
+.contenedor {
+    max-width: 860px;
+    margin: 0 auto;
+    padding: 0 20px;
+}
+
+/* ===== Encabezado y menú de navegación ===== */
+.encabezado {
+    background-color: var(--color-principal);
+}
+
+.encabezado__interno {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 12px;
+    padding-top: 16px;
+    padding-bottom: 16px;
+}
+
+.logo {
+    color: var(--color-blanco);
+    font-size: 1.3rem;
+    font-weight: 700;
+    text-decoration: none;
+}
+
+.menu {
+    display: flex;
+    gap: 8px;
+}
+
+.menu a {
+    color: var(--color-blanco);
+    text-decoration: none;
+    padding: 6px 14px;
+    border-radius: 6px;
+    transition: background-color 0.2s;
+}
+
+.menu a:hover {
+    background-color: rgba(255, 255, 255, 0.18);
+}
+
+/* ===== Contenido ===== */
+.contenido {
+    padding-top: 40px;
+    padding-bottom: 40px;
+}
+
+h1 {
+    font-size: 2.2rem;
+    color: var(--color-principal);
+    margin: 0 0 16px;
+}
+
+h2 {
+    font-size: 1.35rem;
+    margin: 0 0 8px;
+}
+
+.hero {
+    text-align: center;
+    padding: 30px 0 40px;
+}
+
+.hero__bajada {
+    font-size: 1.15rem;
+    color: var(--color-suave);
+    max-width: 600px;
+    margin: 0 auto 24px;
+}
+
+.boton {
+    display: inline-block;
+    background-color: var(--color-acento);
+    color: var(--color-blanco);
+    text-decoration: none;
+    font-weight: 600;
+    padding: 10px 22px;
+    border-radius: 6px;
+}
+
+.boton:hover {
+    opacity: 0.9;
+}
+
+.tarjeta {
+    background-color: var(--color-blanco);
+    border-left: 4px solid var(--color-acento);
+    border-radius: 8px;
+    padding: 20px 24px;
+    margin-bottom: 20px;
+    box-shadow: 0 2px 6px rgba(0, 0, 0, 0.06);
+}
+
+.tarjeta p:last-child {
+    margin-bottom: 0;
+}
+
+.autor,
+.nota {
+    color: var(--color-suave);
+    font-size: 0.95rem;
+}
+
+/* ===== Pie de página ===== */
+.pie {
+    border-top: 1px solid #ddd;
+    color: var(--color-suave);
+    font-size: 0.9rem;
+    text-align: center;
+    padding: 16px 0;
+}

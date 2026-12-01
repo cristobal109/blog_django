@@ -1,0 +1,18 @@
+{% extends 'posts/base.html' %}
+
+{% block title %}Posts | Blog Django{% endblock %}
+
+{% block content %}
+<h1>Posts</h1>
+<p class="nota">Por ahora son posts de ejemplo. Más adelante van a venir de la base de datos.</p>
+
+{% for post in posts %}
+<article class="tarjeta">
+    <h2>{{ post.titulo }}</h2>
+    <p class="autor">Por {{ post.autor }}</p>
+    <p>{{ post.resumen }}</p>
+</article>
+{% empty %}
+<p>Todavía no hay posts.</p>
+{% endfor %}
+{% endblock %}

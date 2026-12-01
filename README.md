@@ -66,6 +66,22 @@ http://127.0.0.1:8000/
 
 Para detener el servidor: `Ctrl + C`.
 
+## Páginas del sitio
+
+| Ruta | Página | Template |
+|------|--------|----------|
+| `/` | Inicio | `posts/inicio.html` |
+| `/posts/` | Listado de posts (de ejemplo) | `posts/lista_posts.html` |
+| `/acerca/` | Acerca de | `posts/acerca.html` |
+
+Flujo: **Ruta → Vista → Template → Estático**
+
+- `blog_project/urls.py` conecta las rutas de la app con `include("posts.urls")`.
+- `posts/urls.py` define las rutas de cada página.
+- `posts/views.py` tiene una función por página que usa `render()`.
+- `posts/templates/posts/base.html` es el layout base (menú, `{% load static %}` y `{% block content %}`); las demás páginas lo extienden con `{% extends 'posts/base.html' %}`.
+- `posts/static/posts/css/estilos.css` tiene los estilos del sitio.
+
 ## Estructura
 
 ```
@@ -87,7 +103,18 @@ blog_django/
     ├── migrations/
     ├── models.py
     ├── tests.py
-    └── views.py
+    ├── urls.py
+    ├── views.py
+    ├── templates/
+    │   └── posts/
+    │       ├── base.html
+    │       ├── inicio.html
+    │       ├── lista_posts.html
+    │       └── acerca.html
+    └── static/
+        └── posts/
+            └── css/
+                └── estilos.css
 ```
 
 ## Aplicaciones

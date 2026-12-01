@@ -1,0 +1,27 @@
+{% extends 'posts/base.html' %}
+
+{% block title %}Inicio | Blog Django{% endblock %}
+
+{% block content %}
+<section class="hero">
+    <h1>Bienvenido al Blog Django</h1>
+    <p class="hero__bajada">
+        Un espacio para compartir lo que voy aprendiendo sobre programación,
+        Python y desarrollo web.
+    </p>
+    <a href="{% url 'lista_posts' %}" class="boton">Ver los posts</a>
+</section>
+
+<section class="tarjeta">
+    <h2>Sobre el proyecto</h2>
+    <p>
+        Este blog empezó como un sistema por consola hecho en Python y fue creciendo
+        módulo a módulo: funciones, paquetes, Programación Orientada a Objetos y
+        persistencia en JSON. Ahora da el salto a la web con Django.
+    </p>
+    <p>
+        En esta versión el sitio ya tiene rutas, vistas, templates con herencia y
+        estilos propios cargados como archivos estáticos.
+    </p>
+</section>
+{% endblock %}
