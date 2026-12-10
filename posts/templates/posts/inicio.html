@@ -20,8 +20,20 @@
         persistencia en JSON. Ahora da el salto a la web con Django.
     </p>
     <p>
-        En esta versión el sitio ya tiene rutas, vistas, templates con herencia y
-        estilos propios cargados como archivos estáticos.
+        En esta versión las publicaciones ya viven en una base de datos SQLite y se
+        administran desde el panel de Django.
     </p>
 </section>
+
+<h2>Últimos posts</h2>
+{% for post in posts %}
+<article class="tarjeta">
+    <h2>{{ post.titulo }}</h2>
+    <p class="autor">Por {{ post.autor }} &middot; {{ post.fecha_creacion|date:"d/m/Y" }}</p>
+    <p>{{ post.contenido|truncatewords:30 }}</p>
+</article>
+{% empty %}
+<p class="nota">Todavía no hay posts publicados.</p>
+{% endfor %}
+<p><a href="{% url 'lista_posts' %}" class="boton">Ver todos los posts</a></p>
 {% endblock %}

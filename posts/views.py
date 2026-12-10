@@ -1,31 +1,24 @@
 from django.shortcuts import render
 
+from .models import Post
+
 
 def inicio(request):
-    """Muestra la página de inicio del blog."""
-    return render(request, "posts/inicio.html")
+    """Muestra la página de inicio con los últimos posts publicados."""
+    ultimos_posts = Post.objects.filter(estado="publicado").order_by("-fecha_creacion")[:3]
+    context = {
+        "posts": ultimos_posts
+    }
+    return render(request, "posts/inicio.html", context)
 
 
 def lista_posts(request):
-    """Muestra un listado de posts de ejemplo (todavía sin base de datos)."""
-    posts = [
-        {
-            "titulo": "Mis primeros pasos con Python",
-            "autor": "Cristóbal",
-            "resumen": "Cómo arranqué a programar: variables, listas y mis primeros scripts.",
-        },
-        {
-            "titulo": "Del blog por consola a la web",
-            "autor": "Cristóbal",
-            "resumen": "El camino desde un sistema en la terminal hasta este sitio hecho con Django.",
-        },
-        {
-            "titulo": "Templates y herencia en Django",
-            "autor": "Cristóbal",
-            "resumen": "Por qué conviene tener un base.html y cómo lo extienden las demás páginas.",
-        },
-    ]
-    return render(request, "posts/lista_posts.html", {"posts": posts})
+    """Muestra todos los posts publicados, traídos de la base de datos con el ORM."""
+    posts = Post.objects.filter(estado="publicado").order_by("-fecha_creacion")
+    context = {
+        "posts": posts
+    }
+    return render(request, "posts/lista_posts.html", context)
 
 
 def acerca(request):

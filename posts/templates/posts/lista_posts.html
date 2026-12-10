@@ -4,15 +4,18 @@
 
 {% block content %}
 <h1>Posts</h1>
-<p class="nota">Por ahora son posts de ejemplo. Más adelante van a venir de la base de datos.</p>
+<p class="nota">Publicaciones cargadas desde el panel de administración y guardadas en la base de datos.</p>
 
 {% for post in posts %}
 <article class="tarjeta">
     <h2>{{ post.titulo }}</h2>
-    <p class="autor">Por {{ post.autor }}</p>
-    <p>{{ post.resumen }}</p>
+    <p class="autor">
+        Por {{ post.autor }} &middot; {{ post.fecha_creacion|date:"d/m/Y H:i" }}
+        <span class="etiqueta">{{ post.get_estado_display }}</span>
+    </p>
+    <p>{{ post.contenido|linebreaksbr }}</p>
 </article>
 {% empty %}
-<p>Todavía no hay posts.</p>
+<p>Todavía no hay posts publicados. Cargalos desde <a href="/admin/">/admin/</a>.</p>
 {% endfor %}
 {% endblock %}
