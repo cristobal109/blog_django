@@ -12,6 +12,10 @@ __pycache__/
 # Base de datos local
 db.sqlite3
 
+# Imágenes subidas por los usuarios (se conserva la carpeta vacía)
+media/posts/*
+!media/posts/.gitkeep
+
 # Sistema operativo / editores
 .DS_Store
 .vscode/

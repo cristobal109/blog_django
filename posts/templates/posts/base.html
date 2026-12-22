@@ -20,6 +20,9 @@
     </header>
 
     <main class="contenedor contenido">
+        {% for message in messages %}
+        <p class="mensaje">{{ message }}</p>
+        {% endfor %}
         {% block content %}
         {% endblock %}
     </main>

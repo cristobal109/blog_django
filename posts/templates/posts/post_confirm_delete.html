@@ -1,0 +1,16 @@
+{% extends 'posts/base.html' %}
+
+{% block title %}Eliminar post | Blog Django{% endblock %}
+
+{% block content %}
+<h1>Eliminar post</h1>
+
+<form method="post" class="tarjeta">
+    {% csrf_token %}
+    <p>¿Seguro que querés eliminar <strong>{{ post.titulo }}</strong>? Esta acción no se puede deshacer.</p>
+    <p class="acciones">
+        <button type="submit" class="boton boton--peligro">Sí, eliminar</button>
+        <a href="{% url 'detalle_post' post.pk %}">Cancelar</a>
+    </p>
+</form>
+{% endblock %}

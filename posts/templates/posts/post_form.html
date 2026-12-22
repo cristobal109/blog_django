@@ -1,0 +1,17 @@
+{% extends 'posts/base.html' %}
+
+{% block title %}{% if post %}Editar post{% else %}Crear post{% endif %} | Blog Django{% endblock %}
+
+{% block content %}
+<h1>{% if post %}Editar post{% else %}Crear post{% endif %}</h1>
+
+{# enctype es obligatorio para que la imagen llegue al servidor #}
+<form method="post" enctype="multipart/form-data" class="tarjeta formulario">
+    {% csrf_token %}
+    {{ form.as_p }}
+    <p class="acciones">
+        <button type="submit" class="boton">Guardar</button>
+        <a href="{% if post %}{% url 'detalle_post' post.pk %}{% else %}{% url 'lista_posts' %}{% endif %}">Cancelar</a>
+    </p>
+</form>
+{% endblock %}
